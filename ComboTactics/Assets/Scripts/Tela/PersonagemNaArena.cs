@@ -79,8 +79,18 @@ public class PersonagemNaArena : MonoBehaviour
         spriteRenderer.sprite = quadros[i];
     }
 
+    // antes da janela de reacao: inclina um pouco para a frente e espera
+    public void Preparar()
+    {
+        StopAllCoroutines();
+        float direcao = olharParaEsquerda ? -1f : 1f;
+        StartCoroutine(Mover(transform.localPosition, posicaoInicial + new Vector3(0.12f * direcao, 0f, 0f), 0.2f));
+    }
+
     public void Atacar(bool especial)
     {
+        StopAllCoroutines(); // para o Preparar, se ainda estiver andando
+        spriteRenderer.color = Color.white;
         Tocar(especial ? dados.spritesEspecial : dados.spritesAtaque, FPS_GOLPE, false);
         StartCoroutine(AvancarEVoltar());
     }
@@ -90,6 +100,37 @@ public class PersonagemNaArena : MonoBehaviour
         // sem a animacao de dano, pisca em vermelho
         if (!Tocar(dados.spritesDano, FPS_DANO, false))
             StartCoroutine(Piscar());
+    }
+
+    // desvio: salta para tras e volta, meio transparente.
+    // bloqueio (Tanque): recua pouco, firme, e pisca em azul claro.
+    public void Desviar(bool bloqueio)
+    {
+        StopAllCoroutines();
+        transform.localPosition = posicaoInicial;
+        StartCoroutine(bloqueio ? Bloquear() : Esquivar());
+    }
+
+    IEnumerator Esquivar()
+    {
+        float paraTras = olharParaEsquerda ? 1f : -1f;
+        Vector3 longe = posicaoInicial + new Vector3(0.5f * paraTras, 0.12f, 0f);
+        spriteRenderer.color = new Color(1f, 1f, 1f, 0.55f);
+        yield return Mover(posicaoInicial, longe, 0.1f);
+        yield return new WaitForSeconds(0.15f);
+        yield return Mover(longe, posicaoInicial, 0.15f);
+        spriteRenderer.color = Color.white;
+    }
+
+    IEnumerator Bloquear()
+    {
+        float paraTras = olharParaEsquerda ? 1f : -1f;
+        Vector3 recuo = posicaoInicial + new Vector3(0.12f * paraTras, 0f, 0f);
+        spriteRenderer.color = new Color(0.7f, 0.85f, 1f);
+        yield return Mover(posicaoInicial, recuo, 0.06f);
+        yield return new WaitForSeconds(0.18f);
+        yield return Mover(recuo, posicaoInicial, 0.12f);
+        spriteRenderer.color = Color.white;
     }
 
     public void Derrotado()
@@ -109,7 +150,8 @@ public class PersonagemNaArena : MonoBehaviour
         float direcao = olharParaEsquerda ? -1f : 1f;
         Vector3 frente = posicaoInicial + new Vector3(0.4f * direcao, 0f, 0f);
 
-        yield return Mover(posicaoInicial, frente, 0.12f);
+        // parte de onde estiver (pode estar inclinado pelo Preparar)
+        yield return Mover(transform.localPosition, frente, 0.12f);
         yield return new WaitForSeconds(0.25f);
         yield return Mover(frente, posicaoInicial, 0.2f);
     }

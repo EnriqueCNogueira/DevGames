@@ -28,9 +28,9 @@ public class ItensTestes
     }
 
     [Test]
-    public void RemedioAindaNaoEntraNaMochila()
+    public void RemedioEntraNaMochila()
     {
-        Assert.IsFalse(new Mochila().Adicionar(TipoItem.Remedio));
+        Assert.IsTrue(new Mochila().Adicionar(TipoItem.Remedio));
     }
 
     [Test]

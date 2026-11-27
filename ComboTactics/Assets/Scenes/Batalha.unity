@@ -1484,6 +1484,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f1dd9e8ca9be01d4ebd83cab42f5a8a4, type: 2}
   - {fileID: 11400000, guid: 11f210d051026b14e9a2f7b2e94b2e24, type: 2}
   - {fileID: 11400000, guid: 5ac8ab0290846274d961f26be16ae5f0, type: 2}
+  fundoArena: {fileID: 2085536385}
+  spritesArena:
+  - {fileID: 21300000, guid: 4db725fa717672449a76edadbf956a92, type: 3}
+  - {fileID: 21300000, guid: b349ff1ae7bf3c947978af5a81a6b057, type: 3}
+  - {fileID: 21300000, guid: df231e37c18349a4f81733793f0abe4f, type: 3}
+  - {fileID: 21300000, guid: ba0ea556044286246bf08ea3ae8e2a7e, type: 3}
   painelJogador1: {fileID: 162833408}
   painelJogador2: {fileID: 557016874}
   textoRodada: {fileID: 182572596}

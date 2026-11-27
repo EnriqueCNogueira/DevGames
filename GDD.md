@@ -138,9 +138,25 @@ A vantagem de elemento e a de classe podem se acumular. A regra documentada atri
 
 Cada jogador tem uma barra de stamina. Ela carrega ao causar dano, sofrer dano e defender com sucesso. Quando cheia, permite usar o ataque especial do personagem ativo.
 
+Valores implementados: +20 ao causar dano (exceto com o especial), +15 ao sofrer dano e +25 ao desviar ou contra-atacar, até 100. Usar o especial esvazia a barra, mesmo que o golpe seja desviado.
+
+### 5.4.1 Papel de cada golpe
+
+- **Básico:** dano direto (poder 1,2).
+- **Técnica:** menos dano (poder 0,9) e um efeito pela classe. O Guerreiro ganha +15% de dano causado e o Tanque −15% de dano recebido, por 3 rodadas, mesmo que o golpe seja desviado. A técnica do Mago tem 50% de chance de aplicar o efeito negativo do seu elemento.
+- **Especial:** dano alto (poder 2,2) e o efeito negativo do elemento de quem ataca, sempre que acerta.
+
 ### 5.5 Desvio e contra-ataque
 
 Ao ser alvo de um ataque, o jogador defensor recebe uma janela de tempo para clicar e tentar uma resposta. Um acerto resulta em desvio, que anula o dano, ou contra-ataque, que devolve o ataque recebido.
+
+Como funciona na versão implementada:
+
+- Uma barra aparece com um marcador que a atravessa em 0,9 s. Em volta do ponto de impacto, sorteado a cada golpe, ficam a zona azul (desvio, ±0,078 s) e a dourada (contra-ataque, ±0,030 s). Vale só o primeiro clique ou Espaço.
+- A janela cresce ou diminui com a diferença de Velocidade entre defensor e atacante, de 0,85× a 1,2×. O Tanque tem guarda mais larga (×1,3), e o desvio dele aparece como bloqueio.
+- O contra-ataque anula o golpe e devolve com o golpe básico do defensor, com dano normal. Ele pode derrubar o atacante.
+- O especial chega mais rápido (0,54 s), com zona de desvio menor (×0,6) e sem contra-ataque.
+- A regra decide o resultado antes de mostrar o impacto, para a animação não mostrar um acerto que depois vira desvio.
 
 ### 5.6 Efeitos de status
 
@@ -149,9 +165,13 @@ Ataques especiais podem aplicar efeitos positivos ou negativos a outros personag
 - **Negativos:** Chamas, Afogamento e Veneno causam dano contínuo ao fim de cada turno e podem ser removidos com Remédio.
 - **Positivos:** regeneração restaura HP a cada turno; outros efeitos podem aumentar atributos temporariamente.
 
+Valores implementados: cada efeito negativo tira, ao fim de cada rodada, 20% do Ataque de quem o aplicou, por 3 rodadas, sem considerar Defesa nem vantagens. O efeito vale também no banco e pode derrubar. Aplicar o mesmo efeito de novo renova a duração, sem acumular. Se os dois lados perdem o último personagem pelos efeitos no mesmo fim de rodada, a partida termina empatada. A regeneração ainda não foi implementada.
+
 ### 5.7 Arena e mudança de ambiente
 
 A câmera observa uma arena 2D fixa. A cada três rodadas, um sorteio muda o ambiente; o efeito é aplicado apenas na rodada sorteada. O modificador documentado é de ±10% no dano.
+
+Na versão implementada (seguindo o MVP), o ambiente é sorteado no início e o efeito vale enquanto ele estiver ativo. Ele muda nas rodadas 4, 7, 10 e assim por diante, sempre para um ambiente diferente. A tela mostra quantas rodadas faltam, para os jogadores planejarem trocas. O modificador vale no dano de quem ataca. Na Lua, Velocidade abaixo de 50 recebe +10% e Velocidade a partir de 70 recebe −10%.
 
 | Ambiente | Favorece | Prejudica |
 | --- | --- | --- |
@@ -179,7 +199,7 @@ Os itens são consumíveis e ocupam a ação do turno:
 | Item | Efeito documentado |
 | --- | --- |
 | Kit Médico | Recupera HP; quantidade a definir |
-| Remédio | Remove efeitos negativos |
+| Remédio | Remove Chamas, Afogamento e Veneno do personagem ativo; só pode ser usado se ele tiver algum |
 | Poção de Ataque | Aumenta Ataque; valor e duração a definir |
 | Poção de Defesa | Aumenta Defesa em 10%; duração a definir |
 
