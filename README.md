@@ -68,6 +68,28 @@ O jogo fica em `https://enriquecnogueira.github.io/DevGames/`.
 - `SPRITES.md` - lista dos personagens e animações
 - `leveldesign.md`, `telas.excalidraw`, `fluxograma.excalidraw` - level design e rascunhos das telas
 
+## Créditos
+
+### Música
+
+Todas as músicas são de **Yubatake**, publicadas no [OpenGameArt.org](https://opengameart.org) sob a licença [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/). Os arquivos foram renomeados para o jogo.
+
+| Uso no jogo | Faixa original | Coleção |
+| --- | --- | --- |
+| Menu | JRPG_docks_loop | [JRPG Collection 2](https://opengameart.org/content/jrpg-collection-2) |
+| Seleção e Loja | JRPG_inn_loop | [JRPG Collection 2](https://opengameart.org/content/jrpg-collection-2) |
+| Arena Floresta | JRPG_fields_loop | [JRPG Collection](https://opengameart.org/content/jrpg-collection) |
+| Arena Mar | JRPG_labyrinth_loop | [JRPG Collection](https://opengameart.org/content/jrpg-collection) |
+| Arena Vulcão | JRPG_battle_loop | [JRPG Collection](https://opengameart.org/content/jrpg-collection) |
+| Arena Lua | JRPG_mysticIsle | [JRPG Collection 2](https://opengameart.org/content/jrpg-collection-2) |
+| Chefe final | JRPG_battleBoss_loop | [JRPG Collection 2](https://opengameart.org/content/jrpg-collection-2) |
+| Vitória | JRPG_winBattle | [JRPG Collection](https://opengameart.org/content/jrpg-collection) |
+| Derrota | JRPG_gameOver | [JRPG Collection](https://opengameart.org/content/jrpg-collection) |
+
+### Efeitos sonoros e vozes
+
+Os efeitos sonoros e as vozes dos lutadores vêm de [512 Sound Effects (8-bit style)](https://opengameart.org/content/512-sound-effects-8-bit-style), de **SubspaceAudio** (Juhani Junkala), sob a licença [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Os arquivos foram renomeados. As vozes dos 9 lutadores foram feitas a partir dos sons da pasta *Death Screams*, com o tom e a velocidade alterados para cada personagem.
+
 ## Situação
 
 Em desenvolvimento. O Sprint 1 entrega o jogo jogável do início ao fim em PvP local: menu, seleção das duas equipes, batalha 3x3 (golpes, troca de personagem e vantagens de elemento e classe) e tela de resultado com revanche.
