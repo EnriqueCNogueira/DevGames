@@ -1,4 +1,4 @@
-// Ambientes da arena (GDD 5.7). A arena e sorteada no inicio e muda a cada 3 rodadas,
+// Ambientes da arena. A arena e sorteada no inicio e muda a cada 3 rodadas,
 // sempre para uma diferente. Ela mexe so no dano de quem ataca: +10% ou -10%.
 // Na Lua vale a Velocidade: abaixo de 50 favorece, a partir de 70 prejudica (como no MVP).
 public static class Arenas

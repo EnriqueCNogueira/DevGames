@@ -20,7 +20,7 @@ public enum TipoGolpe
     Especial
 }
 
-// Resposta do defensor na janela de tempo (GDD 5.5). A tela mede o clique e manda o resultado.
+// Resposta do defensor na janela de tempo. A tela mede o clique e manda o resultado.
 public enum Reacao
 {
     Errou,        // levou o golpe
@@ -28,7 +28,7 @@ public enum Reacao
     ContraAtaque  // nao leva dano e devolve com o golpe basico
 }
 
-// Ambientes da arena (GDD 5.7)
+// Ambientes da arena
 public enum Arena
 {
     Mar,
@@ -37,7 +37,7 @@ public enum Arena
     Lua
 }
 
-// Efeitos negativos de 3 rodadas (GDD 5.6), um por elemento
+// Efeitos negativos de 3 rodadas, um por elemento
 public enum TipoEfeito
 {
     Chamas,

@@ -9,7 +9,7 @@ public struct JanelaReacao
     public bool Especial;
 }
 
-// Janela de reacao (GDD 5.5), portada do QTE do MVP.
+// Janela de reacao, portada do QTE do MVP.
 // A tela mede a distancia, em segundos, entre o clique e o impacto; aqui so ficam os numeros e a regra.
 //
 // Diferenca para o MVP: la a janela crescia muito com a Velocidade do defensor (de 0,84x a 1,95x),

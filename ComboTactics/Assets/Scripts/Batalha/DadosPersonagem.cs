@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Status base de cada personagem (valores do GDD, secao 4)
+// Status base de cada personagem
 [CreateAssetMenu(fileName = "NovoPersonagem", menuName = "Combo Tactics/Personagem")]
 public class DadosPersonagem : ScriptableObject
 {

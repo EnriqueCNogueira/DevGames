@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Personagens com os status do GDD, so para usar nos testes
+// Personagens com os status base, so para usar nos testes
 public static class Personagens
 {
     static DadosPersonagem Criar(string nome, Classe classe, Elemento elemento,

@@ -1,4 +1,4 @@
-// Moedas ao fim de uma batalha (GDD 6.1). Sair pelo botao Menu no meio da luta nao rende nada.
+// Moedas ao fim de uma batalha. Sair pelo botao Menu no meio da luta nao rende nada.
 public static class Recompensa
 {
     public const int VITORIA = 100;

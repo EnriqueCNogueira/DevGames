@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Formula de dano do GDD (secao 3.3):
+// Formula de dano:
 // Dano = Ataque x Poder x (1 - 0,005 x Defesa) x vantagens do atacante x vantagens do alvo
 public static class CalculadoraDano
 {

@@ -6,17 +6,17 @@ using UnityEngine;
 // Como funciona uma rodada:
 // - o personagem ativo mais rapido age primeiro, depois o outro
 // - cada jogador ataca, usa um item ou troca de personagem (item e troca gastam a vez)
-// - quem e atacado responde na janela de tempo: errou, desvio ou contra-ataque (GDD 5.5).
+// - quem e atacado responde na janela de tempo: errou, desvio ou contra-ataque.
 //   A tela mede o clique (ver Reacoes) e passa o resultado para Atacar.
 // - no fim da rodada os efeitos (Chamas, Afogamento, Veneno) tiram vida de todos, ate no banco
 // - se um personagem cai, o dono escolhe quem entra (de graca) e, se ele ainda
 //   nao tinha agido, perde a vez naquela rodada
-// - com arena ligada, ela e sorteada no inicio e muda a cada 3 rodadas (GDD 5.7)
+// - com arena ligada, ela e sorteada no inicio e muda a cada 3 rodadas
 public class Batalha
 {
     public const int STAMINA_AO_CAUSAR_DANO = 20;
     public const int STAMINA_AO_SOFRER_DANO = 15;
-    public const int STAMINA_AO_REAGIR = 25; // desvio ou contra-ataque (GDD 5.4)
+    public const int STAMINA_AO_REAGIR = 25; // desvio ou contra-ataque
 
     public Equipe[] Equipes = new Equipe[2];
     public int JogadorDaVez { get; private set; }

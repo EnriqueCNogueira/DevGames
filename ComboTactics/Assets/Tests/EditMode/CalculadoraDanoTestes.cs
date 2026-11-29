@@ -36,7 +36,7 @@ public class CalculadoraDanoTestes
     [Test]
     public void DuasVantagensAtacando()
     {
-        // exemplo do GDD: Mago de Fogo contra Tanque de Planta tem vantagem de classe e de elemento
+        // Mago de Fogo contra Tanque de Planta tem vantagem de classe e de elemento
         // 171 x 1,2 x (1 - 0,005 x 95) x 1,5 = 161,6
         int dano = CalculadoraDano.Calcular(Personagens.MagoFogo(), Personagens.TanquePlanta(), TipoGolpe.Basico);
         Assert.AreEqual(162, dano);
@@ -50,7 +50,7 @@ public class CalculadoraDanoTestes
         int dano = CalculadoraDano.Calcular(Personagens.TanquePlanta(), Personagens.MagoFogo(), TipoGolpe.Basico);
         Assert.AreEqual(35, dano);
 
-        // o GDD fala em uns 16 golpes basicos para derrubar o Mago de Fogo
+        // sao 16 golpes basicos para derrubar o Mago de Fogo
         int golpes = (560 + dano - 1) / dano;
         Assert.AreEqual(16, golpes);
     }

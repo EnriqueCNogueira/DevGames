@@ -8,7 +8,7 @@ public struct EfeitoAtivo
     public int RodadasRestantes;
 }
 
-// Efeitos de status (GDD 5.6), com os numeros do MVP:
+// Efeitos de status, com os numeros do MVP:
 // - o especial aplica o efeito do elemento de quem ataca (Fogo: Chamas, Agua: Afogamento, Planta: Veneno)
 // - a tecnica do Mago tem 50% de chance de aplicar o mesmo efeito
 // - o dano e 20% do Ataque de quem aplicou, ao fim de cada rodada, por 3 rodadas
