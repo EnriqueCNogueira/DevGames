@@ -291,9 +291,34 @@ A Defesa tem teto de 100 (corte de 50% no dano), e a Loja não vende o nível qu
 
 ### 7.4 Áudio e tom
 
-- **Música**: Animada, leve e energética.
-- **Efeitos sonoros**: Vozes e rugidos próprios de cada personagem, para dar personalidade à equipe.
+- **Estilo**: Melodias medievais com timbres de chiptune (8 bits), animadas, leves e energéticas, no mesmo tom da pixel art.
 - **Tom**: Competição eletrizante e vínculo com a equipe, com a tensão do sorteio do ambiente podendo virar a batalha. Não há horror nem sobrevivência.
+
+**Músicas**:
+
+| Momento | Música |
+| --- | --- |
+| Menu | Tema próprio |
+| Seleção e Loja | Um tema compartilhado, mais leve; a música continua sem cortes entre as duas telas |
+| Batalha | A música do ambiente sorteado no início (Mar, Vulcão, Floresta ou Lua); ela não muda quando o sorteio troca o ambiente |
+| Resultado | Vinheta curta de vitória (ou de derrota, no empate) |
+| História | Cada guardião usa a música do ambiente do seu elemento (Planta: Floresta, Água: Mar, Fogo: Vulcão), e o chefe final tem música própria (em desenvolvimento, junto com o modo) |
+
+**Vozes**: Cada um dos nove personagens tem uma voz própria em chiptune, mais grave e lenta nos maiores (Árvore guerreira, Dragão, Poseidon) e mais aguda e rápida nos menores (Sapo Feiticeiro, Cogumelo). A voz toca em três momentos: ao entrar na arena, ao usar o Especial e ao ser derrotado. Golpe Básico, Técnica e dano não têm voz, para não cansar.
+
+**Efeitos sonoros**:
+
+- **Interface**: Clique nos botões, com sons próprios para confirmar e voltar; escolha de personagem na Seleção; compra de itens e evoluções na Loja; moedas recebidas no Resultado.
+- **Golpes**: Um som de golpe e um de Especial para cada elemento (Fogo, Água e Planta).
+- **Acerto**: Impacto normal ou impacto mais forte quando o golpe tem vantagem. O personagem derrotado toca um som de derrota junto com a voz.
+- **Reação**: Sons próprios de desvio e de contra-ataque; o Básico devolvido no contra-ataque também toca o impacto.
+- **Efeitos e itens**: Um som para cada efeito negativo (Chamas, Afogamento e Veneno), tocado quando o efeito é aplicado e quando causa dano no fim da rodada; sons de cura (Kit Médico), poção e Remédio.
+- **Avisos**: Um som quando a vez passa para o outro jogador e outro quando a barra de stamina enche.
+- **Mudança de ambiente**: Roleta de cassino, com tiques cada vez mais lentos, e uma fanfarra quando o novo ambiente aparece.
+
+**Volume**: Controles separados para música e efeitos, começando em 60% e 80%, salvos no perfil (em desenvolvimento: falta o painel no Menu e na pausa da batalha).
+
+**Créditos**: Todas as músicas e sons vêm de bancos livres, com licenças CC0 e CC-BY 4.0: músicas de Yubatake (JRPG Collection 1 e 2) e efeitos e vozes de SubspaceAudio (512 Sound Effects, 8-bit style), ambos do OpenGameArt.org. As vozes foram feitas a partir desses efeitos, com o tom alterado para cada personagem. Os créditos ficam no README e no jogo (em desenvolvimento: painel de créditos no Menu).
 
 ## 8. Tecnologia e plataforma
 
