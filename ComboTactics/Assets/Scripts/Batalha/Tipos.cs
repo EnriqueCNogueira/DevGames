@@ -44,3 +44,11 @@ public enum TipoEfeito
     Afogamento,
     Veneno
 }
+
+// momentos em que o lutador solta a voz
+public enum MomentoVoz
+{
+    Entrada,
+    Especial,
+    Derrota
+}

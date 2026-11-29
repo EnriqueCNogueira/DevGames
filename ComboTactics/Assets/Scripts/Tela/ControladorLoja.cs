@@ -76,7 +76,10 @@ public class ControladorLoja : MonoBehaviour
     void Comprar(TipoItem tipo)
     {
         if (perfil.Comprar(tipo))
+        {
             PerfilSalvo.Salvar();
+            TocadorAudio.Instancia.TocarEfeito(CatalogoSons.COMPRAR);
+        }
         Atualizar();
     }
 
@@ -89,7 +92,10 @@ public class ControladorLoja : MonoBehaviour
     void Evoluir(Atributo atributo)
     {
         if (perfil.Evoluir(elenco[escolhido], atributo))
+        {
             PerfilSalvo.Salvar();
+            TocadorAudio.Instancia.TocarEfeito(CatalogoSons.COMPRAR);
+        }
         Atualizar();
     }
 

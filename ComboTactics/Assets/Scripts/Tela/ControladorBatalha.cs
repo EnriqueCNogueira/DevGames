@@ -111,6 +111,8 @@ public class ControladorBatalha : MonoBehaviour
     TMP_Text textoArena;       // embaixo da rodada: arena atual e quando muda
     int finsDeRodadaVistos;    // para mostrar os efeitos de cada fim de rodada uma vez so
     int rodadaDaArenaVista;    // para anunciar cada troca de arena uma vez so
+    int ultimoAgindo = -1;               // para tocar o "sua vez" so quando a vez muda
+    bool[] especialPronto = new bool[2]; // para tocar o som da barra cheia uma vez
 
     void Start()
     {
@@ -187,6 +189,20 @@ public class ControladorBatalha : MonoBehaviour
         personagemJogador1.Mostrar(batalha.Equipes[0].Ativo.Dados);
         personagemJogador2.Mostrar(batalha.Equipes[1].Ativo.Dados);
         AtualizarTela();
+
+        // a musica e a da arena sorteada no inicio e nao muda nas trocas de arena
+        Arena arenaInicial = batalha.ArenaAtual.HasValue ? batalha.ArenaAtual.Value : Arena.Floresta;
+        TocadorAudio.Instancia.TocarMusica(CatalogoSons.MusicaDaArena(arenaInicial));
+        StartCoroutine(VozesDeEntrada());
+    }
+
+    // os dois titulares se apresentam, um depois do outro
+    IEnumerator VozesDeEntrada()
+    {
+        yield return new WaitForSeconds(0.3f);
+        TocadorAudio.Instancia.TocarEfeito(CatalogoSons.Voz(batalha.Equipes[0].Ativo.Dados, MomentoVoz.Entrada));
+        yield return new WaitForSeconds(0.8f);
+        TocadorAudio.Instancia.TocarEfeito(CatalogoSons.Voz(batalha.Equipes[1].Ativo.Dados, MomentoVoz.Entrada));
     }
 
     bool EquipeCompleta(DadosPersonagem[] equipe)
@@ -323,8 +339,11 @@ public class ControladorBatalha : MonoBehaviour
         int atacante = resultado.Atacante;
         int defensor = 1 - atacante;
         bool especial = resultado.Golpe == TipoGolpe.Especial;
+        DadosPersonagem dadosAtacante = batalha.Equipes[atacante].Ativo.Dados;
+        DadosPersonagem dadosDefensor = batalha.Equipes[defensor].Ativo.Dados;
 
         NaArena(atacante).Atacar(especial);
+        TocadorAudio.Instancia.TocarEfeitos(CatalogoSons.SonsDoGolpe(resultado, dadosAtacante));
         if (resultado.Reforcou)
         {
             string texto = resultado.ReforcoDeAtaque ? "Ataque +15%" : "Defesa +15%";
@@ -340,6 +359,7 @@ public class ControladorBatalha : MonoBehaviour
                 NaArena(defensor).Derrotado();
             else
                 NaArena(defensor).LevarDano();
+            TocadorAudio.Instancia.TocarEfeitos(CatalogoSons.SonsDoAcerto(resultado, dadosDefensor));
 
             // o numero nasce na altura da cabeca e sobe pouco, para nao entrar no painel de cima
             StartCoroutine(Flutuar("-" + resultado.Dano, cabeca, 64, COR_DANO, 0f));
@@ -355,6 +375,7 @@ public class ControladorBatalha : MonoBehaviour
         bool bloqueio = !contra && batalha.Equipes[defensor].Ativo.Dados.classe == Classe.Tanque;
         string rotulo = contra ? "CONTRA-ATAQUE!" : bloqueio ? "BLOQUEIO" : "DESVIO";
         StartCoroutine(Flutuar(rotulo, cabeca, 48, contra ? COR_CONTRA : COR_DESVIO, 0f));
+        TocadorAudio.Instancia.TocarEfeito(contra ? CatalogoSons.CONTRA_ATAQUE : CatalogoSons.DESVIO);
         AtualizarTela(); // stamina da reacao
 
         if (!contra)
@@ -373,6 +394,7 @@ public class ControladorBatalha : MonoBehaviour
             NaArena(atacante).Derrotado();
         else
             NaArena(atacante).LevarDano();
+        TocadorAudio.Instancia.TocarEfeitos(CatalogoSons.SonsDoContraAtaque(resultado, dadosAtacante));
         Vector2 cabecaAtacante = Cabeca(atacante);
         StartCoroutine(Flutuar("-" + resultado.DanoContra, cabecaAtacante, 64, COR_CONTRA, 0f));
         MostrarAviso(resultado.SaldoContra, cabecaAtacante);
@@ -427,6 +449,8 @@ public class ControladorBatalha : MonoBehaviour
                 NaArena(d.Jogador).Derrotado();
             else
                 NaArena(d.Jogador).LevarDano();
+            TocadorAudio.Instancia.TocarEfeitos(
+                CatalogoSons.SonsDoEfeito(d, batalha.Equipes[d.Jogador].Lutadores[d.Indice].Dados));
             mostrou = true;
         }
         AtualizarTela();
@@ -441,12 +465,26 @@ public class ControladorBatalha : MonoBehaviour
         rodadaDaArenaVista = batalha.Rodada;
 
         Arena arena = batalha.ArenaAtual.Value;
+        StartCoroutine(SomDaRoleta());
         MostrarFundo(arena);
         StartCoroutine(AcenderFundo());
         StartCoroutine(Flutuar("Arena: " + Arenas.Nome(arena), new Vector2(0, 120), 72, COR_POCAO, 0f));
         StartCoroutine(Flutuar(Arenas.Descricao(arena), new Vector2(0, 50), 40, Color.white, 0.1f));
         AtualizarTela();
         yield return new WaitForSeconds(1.1f);
+    }
+
+    // tique de roleta cada vez mais devagar e, no fim, o som da arena revelada
+    IEnumerator SomDaRoleta()
+    {
+        float intervalo = 0.05f;
+        for (int i = 0; i < 7; i++)
+        {
+            TocadorAudio.Instancia.TocarEfeito(CatalogoSons.ROLETA_TIQUE);
+            yield return new WaitForSeconds(intervalo);
+            intervalo *= 1.35f;
+        }
+        TocadorAudio.Instancia.TocarEfeito(CatalogoSons.REVELACAO);
     }
 
     void MostrarFundo(Arena arena)
@@ -494,6 +532,7 @@ public class ControladorBatalha : MonoBehaviour
     {
         animando = true;
         AtualizarTela();
+        TocadorAudio.Instancia.TocarEfeito(CatalogoSons.SomDoItem(resultado.Tipo));
 
         Vector2 cabeca = Cabeca(resultado.Jogador);
         if (resultado.Tipo == TipoItem.KitMedico)
@@ -535,8 +574,11 @@ public class ControladorBatalha : MonoBehaviour
 
         if (feito)
         {
-            NaArena(jogador).Mostrar(batalha.Equipes[jogador].Ativo.Dados);
+            DadosPersonagem entrou = batalha.Equipes[jogador].Ativo.Dados;
+            NaArena(jogador).Mostrar(entrou);
             submenu = Submenu.Principal;
+            TocadorAudio.Instancia.TocarEfeito(CatalogoSons.TROCA);
+            TocadorAudio.Instancia.TocarEfeito(CatalogoSons.Voz(entrou, MomentoVoz.Entrada));
             // a troca pode fechar a rodada (efeitos) e o substituto pode abrir uma nova (arena)
             StartCoroutine(DepoisDaAcao());
         }
@@ -553,6 +595,7 @@ public class ControladorBatalha : MonoBehaviour
         textoRodada.text = "Rodada " + batalha.Rodada;
         AtualizarTextoArena();
         MostrarUltimasMensagens(linhasNoRegistro);
+        TocarAvisos(agindo);
 
         if (batalha.Terminou)
         {
@@ -664,6 +707,24 @@ public class ControladorBatalha : MonoBehaviour
     }
 
     // embaixo do texto da rodada, no mesmo estilo e menor
+    // "sua vez" quando a vez muda (fora das animacoes) e um som quando a barra de especial enche
+    void TocarAvisos(int agindo)
+    {
+        for (int i = 0; i < 2; i++)
+        {
+            bool pronto = batalha.Equipes[i].EspecialDisponivel;
+            if (pronto && !especialPronto[i])
+                TocadorAudio.Instancia.TocarEfeito(CatalogoSons.STAMINA_CHEIA);
+            especialPronto[i] = pronto;
+        }
+
+        if (animando || agindo < 0 || agindo == ultimoAgindo)
+            return;
+        if (ultimoAgindo != -1)
+            TocadorAudio.Instancia.TocarEfeito(CatalogoSons.SUA_VEZ);
+        ultimoAgindo = agindo;
+    }
+
     TMP_Text CriarTextoArena()
     {
         if (textoRodada == null)
@@ -848,5 +909,8 @@ public class ControladorBatalha : MonoBehaviour
             }
         }
         painelResultado.SetActive(true);
+        // vinheta de vitoria; no empate ninguem venceu, entao toca a de derrota
+        TocadorAudio.Instancia.TocarMusica(batalha.Empate ? CatalogoSons.VINHETA_DERROTA : CatalogoSons.VINHETA_VITORIA, false);
+        TocadorAudio.Instancia.TocarEfeito(CatalogoSons.MOEDAS);
     }
 }
