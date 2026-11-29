@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Regras da evolucao de atributos (GDD 6.3):
+// Regras da evolucao de atributos:
 // cada nivel soma 3% do valor base, ate 5 niveis por atributo (+15%).
 // O preco sobe com o nivel: 50, 100, 150, 200, 250.
 public static class Evolucao

@@ -1,4 +1,4 @@
-// Aviso de efetividade de um golpe, pelo saldo de vantagens (GDD 3.3).
+// Aviso de efetividade de um golpe, pelo saldo de vantagens.
 // Saldo = vantagens do atacante sobre o alvo menos as do alvo sobre o atacante.
 // Com uma vantagem de cada lado o dano fica perto do normal (1,3 x 0,7 = 0,91),
 // por isso saldo zero nao tem aviso.

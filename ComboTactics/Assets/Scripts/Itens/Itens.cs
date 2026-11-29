@@ -6,7 +6,7 @@ public enum TipoItem
     Remedio
 }
 
-// Catalogo dos itens (GDD 6.2) com os valores decididos no Sprint 2.
+// Catalogo dos itens com os valores decididos no Sprint 2.
 // Usar um item gasta a acao do turno e nao carrega a stamina.
 public static class Itens
 {
