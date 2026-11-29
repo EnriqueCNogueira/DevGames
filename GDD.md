@@ -1,234 +1,304 @@
-# Game Design Document — Combo Tactics
+# Combo Tactics: Game Design Document
+
+Jogo desenvolvido para a disciplina de Desenvolvimento de Games da UNIFESP.
 
 ## 1. Visão geral
 
-- **Gênero:** RPG tático por turnos, com gerenciamento de equipe e duelos 1v1 alternados.
-- **Plataforma:** Navegador em PC, sem instalação; requer internet.
-- **Público-alvo:** Fãs de RPG tático, otimização de equipes e batalhas competitivas.
-- **Classificação indicativa:** 14 anos.
-- **Modelo de negócio:** Gratuito, com pacotes opcionais de moedas; ver seção 10.
-- **Fantasia do jogador:** Um novo duelista monta uma equipe de três lutadores e enfrenta desafios para alcançar a glória.
-- **Pilares de experiência:**
-  1. Montar uma equipe e explorar combinações de classe e elemento.
-  2. Tomar decisões táticas em batalhas curtas de equipes 3 contra 3, com apenas um lutador ativo de cada lado.
-  3. Reagir no momento certo e adaptar-se às mudanças de arena.
+### 1.1 Conceito
 
-## 2. Modos de jogo e fluxo
+Combo Tactics é um RPG tático por turnos em pixel art no qual cada jogador monta uma equipe de três personagens e enfrenta o adversário em duelos 1 contra 1, trocando o personagem ativo ao longo da batalha. Classe e elemento decidem quem leva vantagem, e a vitória depende de montar a equipe certa, trocar na hora certa e reagir no momento exato aos golpes do adversário.
 
-### 2.1 Modos
+### 1.2 Ficha
 
-- **História:** Campanha de quatro batalhas em sequência: três guardiões elementais e o confronto final contra o antigo guardião. Os adversários são liberados ao vencer a etapa anterior.
-- **PvP local:** Dois jogadores disputam uma batalha no mesmo aparelho e revezam os turnos. A equipe, a arena e seus efeitos são compartilhados na mesma tela.
-- **Contra a IA:** Batalhas fora da campanha contra a IA, com escolha de dificuldade.
-- **Torneio PvP:** O caderno associa uma recompensa de 500 moedas à vitória no torneio. A estrutura do torneio ainda precisa ser definida.
+| Item | Definição |
+| --- | --- |
+| Gênero | RPG tático por turnos, com gerenciamento de equipe |
+| Plataforma | Navegador de PC, sem instalação |
+| Controles | Mouse e teclado |
+| Jogadores | 1 (modo História) ou 2 no mesmo computador (PvP local) |
+| Público-alvo | Fãs de RPG tático, de otimização de equipes e de batalhas competitivas |
+| Classificação indicativa | 14 anos |
+| Modelo de negócio | Gratuito, sem anúncios e sem compras |
+| Motor | Unity 6, publicado em WebGL |
 
-### 2.2 Fluxo principal
+## 2. História e mundo
 
-1. No menu, escolher História, Multiplayer ou Loja.
-2. Selecionar uma equipe de três personagens e os itens para a batalha.
-3. Na História, escolher a fase disponível; nos outros modos, escolher o oponente ou a dificuldade.
-4. Lutar usando ataques, itens, troca de personagem e ações defensivas por tempo.
-5. Ao fim da batalha, receber moedas e retornar ao menu.
+### 2.1 Premissa
 
-O fluxo segue o diagrama: **Menu → Selecionar equipe e itens → Escolher fase → Ações de batalha → Estratégias de batalha → Derrotar o oponente**.
+Fogo, Água e Planta eram mantidos em equilíbrio pelo Cristal Elemental, guardado no Santuário da Origem. O antigo guardião do santuário passou a acreditar que esse equilíbrio limitava o potencial dos elementos e tentou concentrar o poder deles em si. A tentativa partiu o cristal em três fragmentos: as chamas se alastraram, as águas ficaram violentas e a vegetação cresceu sem controle.
 
-## 3. História e mundo
+Os fragmentos foram parar em três regiões, sob a proteção de três guardiões, um de cada elemento. A energia do cristal ampliou o poder deles e distorceu suas personalidades: convencidos de que protegem o mundo, impedem qualquer um de se aproximar.
 
-### 3.1 Premissa
+Um novo duelista parte para recuperar os fragmentos. Ao longo da jornada, descobre a história do cristal e a motivação do antigo guardião. Com os três fragmentos reunidos, chega à Fortaleza, erguida sobre as ruínas do santuário, onde o guardião o convida a se unir a ele. O duelista recusa, e a batalha final decide se o cristal volta ao santuário e o equilíbrio é restaurado, ainda que as marcas da ruptura nunca se apaguem por completo.
 
-Fogo, Água e Planta eram mantidos em equilíbrio pelo Cristal Elemental, protegido no Santuário da Origem. O antigo guardião do santuário, acreditando que o cristal limitava o potencial dos elementos, tentou concentrar seu poder em si. A tentativa partiu o cristal em três fragmentos e provocou um desequilíbrio que ameaça o mundo.
+### 2.2 O duelista
 
-Os fragmentos foram parar em regiões distintas, sob a guarda de três elementais. A energia dos fragmentos ampliou seus poderes e distorceu suas personalidades; convencidos de que protegem o mundo, eles impedem que qualquer pessoa se aproxime.
+O protagonista é um novato desconhecido que entra nos desafios por vontade própria. Ele representa o jogador, comanda a equipe e não aparece na tela nem luta: quem luta são os personagens.
 
-Um novo duelista parte para recuperar os fragmentos. Ao longo da jornada, descobre a história do cristal e as motivações do antigo guardião. Depois de reunir os três fragmentos, segue para a Fortaleza, construída sobre as ruínas do santuário. O guardião oferece ao duelista a chance de se unir a ele; após a recusa, uma batalha final decide o destino das forças elementais. O objetivo é devolver o cristal ao santuário e restabelecer o equilíbrio, embora as marcas da ruptura permaneçam.
+## 3. Modos de jogo
 
-### 3.2 Estrutura da campanha
+### 3.1 PvP local
 
-| Etapa | Desafio | Objetivo narrativo |
+Dois jogadores, no mesmo computador e na mesma tela, montam suas equipes e disputam uma batalha completa, alternando os turnos. Não há divisão de tela: tudo que acontece na arena fica visível para os dois.
+
+### 3.2 História (em desenvolvimento)
+
+Modo para um jogador com quatro batalhas em sequência. Cada batalha só é liberada depois de vencer a anterior.
+
+| Batalha | Adversário | Composição |
 | --- | --- | --- |
-| 1–3 | Um guardião de cada elemento | Recuperar os três fragmentos e atravessar as regiões afetadas |
-| 4 | Antigo guardião, na Fortaleza | Recuperar o cristal e restaurar o equilíbrio |
+| 1 a 3 | Um guardião de cada elemento | Equipe de três personagens de um único elemento, associada à região do guardião |
+| 4 | Antigo guardião, na Fortaleza | Um único personagem exclusivo e muito mais forte, contra os três do jogador |
 
-Cada um dos três primeiros adversários está associado a um ambiente exclusivo. A ambientação da fase deve refletir sua região; durante o combate, o sorteio de arena descrito na seção 5.7 pode alterar temporariamente o ambiente ativo.
-
-O caderno descreve os três primeiros adversários como equipes de um único elemento e o chefe final como um duelista veterano com um personagem exclusivo e mais forte. A composição exata das equipes dos guardiões e os detalhes da batalha final devem permanecer consistentes com essa proposta.
-
-Os rivais são competidores, não necessariamente vilões. A ameaça central da campanha é o desequilíbrio causado pela ruptura do cristal e a decisão do antigo guardião.
-
-### 3.3 Duelista do jogador
-
-O protagonista é um novato desconhecido que entra nos desafios por vontade própria. Ele representa o jogador, não é uma unidade controlável em combate e não aparece na arte do jogo.
+O personagem do antigo guardião pertence à classe Chefe, que não tem vantagem nem desvantagem de classe contra ninguém. No modo História, a vitória rende 100 moedas e a derrota, 50.
 
 ## 4. Personagens
 
-Há nove personagens jogáveis, cobrindo todas as combinações de três classes e três elementos. O jogador leva três para cada batalha. Os nove personagens estão disponíveis desde o início; a progressão da campanha libera adversários, não personagens jogáveis.
+### 4.1 Classes e elementos
 
-### 4.1 Guerreiros
+Os nove personagens cobrem todas as combinações de três classes e três elementos.
 
-| Personagem | Tipo | HP | Ataque | Defesa | Velocidade | Habilidades |
-| --- | --- | ---: | ---: | ---: | ---: | --- |
-| Mula sem cabeça | Guerreiro de Fogo | 620 | 130 | 45 | 77 | Corte Flamejante, Investida Vulcânica, Brado de Calor |
-| Tubarão | Guerreiro de Água | 620 | 119 | 55 | 90 | Lâmina de Correnteza, Impacto Geiser, Defesa Fluida |
-| Curupira | Guerreiro de Planta | 620 | 112 | 65 | 73 | Esmagamento com Raízes, Escudo de Madeira, Golpe Espinhoso |
+| Classe | Perfil | Efeito da Técnica |
+| --- | --- | --- |
+| Guerreiro | Equilibrado e o mais rápido | Reforço de ataque: +15% de dano causado |
+| Mago | Maior ataque e menor defesa | 50% de chance de aplicar o efeito negativo do seu elemento |
+| Tanque | Muita vida e defesa, lento e de ataque baixo | Reforço de defesa: −15% de dano recebido |
 
-### 4.2 Magos
+| Elemento | Efeito negativo que aplica |
+| --- | --- |
+| Fogo | Chamas |
+| Água | Afogamento |
+| Planta | Veneno |
 
-| Personagem | Tipo | HP | Ataque | Defesa | Velocidade | Habilidades |
-| --- | --- | ---: | ---: | ---: | ---: | --- |
-| Fênix | Mago de Fogo | 560 | 171 | 15 | 52 | Bola de Fogo, Explosão Solar, Chuva de Meteoros |
-| Sapo Feiticeiro | Mago de Água | 560 | 160 | 25 | 65 | Jato de Pressão, Prisão Gélida, Nevasca |
-| Cogumelo | Mago de Planta | 560 | 153 | 35 | 48 | Chicote de Vinhas, Esporos Tóxicos, Rajada de Folhas Cortantes |
+### 4.2 Atributos-base
 
-### 4.3 Tanques
+| Personagem | Classe | Elemento | Vida | Ataque | Defesa | Velocidade |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Mula sem cabeça | Guerreiro | Fogo | 620 | 130 | 45 | 77 |
+| Tubarão | Guerreiro | Água | 620 | 119 | 55 | 90 |
+| Curupira | Guerreiro | Planta | 620 | 112 | 65 | 73 |
+| Fênix | Mago | Fogo | 560 | 171 | 15 | 52 |
+| Sapo Feiticeiro | Mago | Água | 560 | 160 | 25 | 65 |
+| Cogumelo | Mago | Planta | 560 | 153 | 35 | 48 |
+| Dragão | Tanque | Fogo | 880 | 73 | 75 | 27 |
+| Poseidon | Tanque | Água | 880 | 68 | 85 | 40 |
+| Árvore guerreira | Tanque | Planta | 880 | 63 | 95 | 23 |
 
-| Personagem | Tipo | HP | Ataque | Defesa | Velocidade | Habilidades |
-| --- | --- | ---: | ---: | ---: | ---: | --- |
-| Dragão | Tanque de Fogo | 880 | 73 | 75 | 27 | Escudo de Magma, Provocação Ardente, Impacto de Cinzas |
-| Poseidon | Tanque de Água | 880 | 68 | 85 | 40 | Barreira Hidráulica, Carapaça de Gelo, Maremoto Punitivo |
-| Árvore guerreira | Tanque de Planta | 880 | 63 | 95 | 23 | Muralha de Troncos, Absorção Vital, Casca Grossa |
+- **Vida**: Pontos que o personagem aguenta antes de ser derrotado.
+- **Ataque**: Base do dano dos golpes e dos efeitos negativos que o personagem aplica.
+- **Defesa**: Cada ponto reduz em 0,5% o dano recebido.
+- **Velocidade**: Define quem age primeiro na rodada, o tamanho da janela de reação e o efeito do ambiente Lua.
 
-Os valores são atributos-base. O equilíbrio comparativo entre personagens ainda deve ser validado em testes; os atributos diferentes não permitem concluir, por si só, que os confrontos são equivalentes.
+### 4.3 Golpes
 
-## 5. Batalha e regras
+Todo personagem tem três golpes, um de cada tipo. O efeito de cada tipo é definido pela classe e pelo elemento, descritos na seção 5.3.
 
-### 5.1 Equipes, turnos e vitória
+| Personagem | Básico | Técnica | Especial |
+| --- | --- | --- | --- |
+| Mula sem cabeça | Corte Flamejante | Brado de Calor | Investida Vulcânica |
+| Tubarão | Lâmina de Correnteza | Defesa Fluida | Impacto Gêiser |
+| Curupira | Esmagamento com Raízes | Escudo de Madeira | Golpe Espinhoso |
+| Fênix | Bola de Fogo | Chuva de Meteoros | Explosão Solar |
+| Sapo Feiticeiro | Jato de Pressão | Nevasca | Prisão Gélida |
+| Cogumelo | Chicote de Vinhas | Rajada de Folhas Cortantes | Esporos Tóxicos |
+| Dragão | Escudo de Magma | Impacto de Cinzas | Provocação Ardente |
+| Poseidon | Barreira Hidráulica | Maremoto Punitivo | Carapaça de Gelo |
+| Árvore guerreira | Muralha de Troncos | Casca Grossa | Absorção Vital |
 
-- Cada lado leva três personagens e mantém um lutador ativo na arena por vez.
-- A batalha é composta por duelos 1v1 alternados. Vence quem derrotar todos os personagens da equipe adversária.
-- Em seu turno, o jogador escolhe uma ação: atacar, usar um item ou trocar o personagem ativo.
-- Cada personagem tem três ataques: dois disponíveis normalmente e um ataque especial, liberado com a barra de stamina cheia.
-- A Velocidade determina quem age primeiro no turno; ela não entra diretamente no cálculo de dano.
+## 5. Batalha
 
-### 5.2 Vantagens de elemento e classe
+### 5.1 Estrutura
 
-Os dois ciclos de vantagem são:
+- Cada jogador leva três personagens: um fica ativo na arena e os outros dois ficam no banco.
+- Uma **rodada** termina quando os dois jogadores agem uma vez. Cada ação é o **turno** daquele jogador.
+- No começo de cada rodada, o personagem ativo com maior Velocidade age primeiro. Em caso de empate, a ordem é sorteada.
+- Vence quem derrotar os três personagens do adversário.
 
-| Categoria | Ciclo |
+### 5.2 Ações do turno
+
+Em seu turno, o jogador escolhe uma ação:
+
+| Ação | Efeito |
+| --- | --- |
+| Golpe | Usa um dos três golpes do personagem ativo contra o ativo do adversário |
+| Item | Usa um dos itens levados para a batalha (seção 6.2) |
+| Trocar | Coloca um personagem do banco na arena |
+
+Quando um personagem é derrotado, o dono escolhe quem entra no lugar dele sem gastar o turno. Se ainda não tinha agido na rodada, perde o turno dessa rodada.
+
+### 5.3 Golpes e stamina
+
+| Tipo | Poder | Efeito |
+| --- | ---: | --- |
+| Básico | 1,2 | Só dano |
+| Técnica | 0,9 | Efeito da classe (seção 4.1) |
+| Especial | 2,2 | Aplica o efeito negativo do elemento de quem golpeia sempre que acerta; exige stamina cheia |
+
+A stamina é uma barra de 0 a 100 de cada jogador, não de cada personagem, e não se perde ao trocar. Ela carrega assim:
+
+| Evento | Stamina |
+| --- | ---: |
+| Acertar um Básico ou uma Técnica | +20 |
+| Sofrer dano de um golpe ou contra-ataque | +15 |
+| Desviar, bloquear ou contra-atacar | +25 |
+
+Usar o Especial esvazia a barra, mesmo que o adversário desvie. Itens e trocas não carregam stamina.
+
+### 5.4 Vantagens de classe e elemento
+
+| Ciclo | Ordem (cada um vence o seguinte) |
 | --- | --- |
 | Elementos | Fogo → Planta → Água → Fogo |
 | Classes | Guerreiro → Mago → Tanque → Guerreiro |
 
-| Elemento | Forte contra | Fraco contra |
-| --- | --- | --- |
-| Fogo | Planta | Água |
-| Planta | Água | Fogo |
-| Água | Fogo | Planta |
+As vantagens contam nos dois sentidos e se acumulam:
 
-| Classe | Forte contra | Fraco contra |
-| --- | --- | --- |
-| Guerreiro | Mago | Tanque |
-| Mago | Tanque | Guerreiro |
-| Tanque | Guerreiro | Mago |
+| Vantagens | De quem golpeia | De quem recebe |
+| ---: | ---: | ---: |
+| 1 | +30% de dano | −30% de dano |
+| 2 | +50% de dano | −50% de dano |
 
-A vantagem de elemento e a de classe podem se acumular. A regra documentada atribui +30% de dano a uma vantagem e +50% a duas. Também associa uma vantagem a −30% de dano recebido e duas a −50%.
+A tela mostra a efetividade pelo saldo (vantagens de quem golpeia menos as de quem recebe):
 
-### 5.3 Atributos e cálculo de dano
+| Saldo | Aviso |
+| ---: | --- |
+| +2 | Super efetivo! |
+| +1 | Efetivo! |
+| 0 | Nenhum |
+| −1 | Pouco efetivo... |
+| −2 | Muito pouco efetivo... |
 
-- **Ataque:** determina o dano causado; a fórmula completa não está especificada.
-- **Defesa:** cada ponto reduz em 0,5% o dano recebido, até o máximo de 50% com Defesa 100.
-- **Velocidade:** define a ordem de ação, sem alterar o dano.
+Com uma vantagem de cada lado, o dano fica perto do normal (1,3 × 0,7 = 0,91), por isso o saldo zero não tem aviso.
 
-| Defesa | Redução de dano |
-| ---: | ---: |
-| 20 | 10% |
-| 50 | 25% |
-| 100 | 50% |
+### 5.5 Cálculo de dano
 
-### 5.4 Stamina e ataque especial
+```
+Dano = Ataque × Poder × Modificadores × (1 − 0,005 × Defesa do alvo) × Vantagens
+```
 
-Cada jogador tem uma barra de stamina. Ela carrega ao causar dano, sofrer dano e defender com sucesso. Quando cheia, permite usar o ataque especial do personagem ativo.
+- **Ataque e Defesa**: Valores com as evoluções compradas na Loja.
+- **Modificadores**: Multiplicam-se entre si. Poção de Ataque ×1,3 e reforço de ataque ×1,15 de quem golpeia; Poção de Defesa ×0,7 e reforço de defesa ×0,85 de quem recebe; ambiente ×1,1 ou ×0,9 para quem golpeia.
+- **Vantagens**: Multiplicadores da seção 5.4.
+- **Arredondamento**: O resultado é arredondado para o inteiro mais próximo.
 
-Valores implementados: +20 ao causar dano (exceto com o especial), +15 ao sofrer dano e +25 ao desviar ou contra-atacar, até 100. Usar o especial esvazia a barra, mesmo que o golpe seja desviado.
+| Exemplo | Conta | Dano |
+| --- | --- | ---: |
+| Mula sem cabeça usa Básico na Fênix | 130 × 1,2 × 0,925 × 1,3 (Guerreiro vence Mago) | 188 |
+| Sapo Feiticeiro usa Especial no Dragão | 160 × 2,2 × 0,625 × 1,5 (Água vence Fogo e Mago vence Tanque) | 330 |
 
-### 5.4.1 Papel de cada golpe
+No segundo exemplo, o Dragão também fica com Afogamento: 32 de dano por rodada durante três rodadas (seção 5.7).
 
-- **Básico:** dano direto (poder 1,2).
-- **Técnica:** menos dano (poder 0,9) e um efeito pela classe. O Guerreiro ganha +15% de dano causado e o Tanque −15% de dano recebido, por 3 rodadas, mesmo que o golpe seja desviado. A técnica do Mago tem 50% de chance de aplicar o efeito negativo do seu elemento.
-- **Especial:** dano alto (poder 2,2) e o efeito negativo do elemento de quem ataca, sempre que acerta.
+### 5.6 Reação: desvio e contra-ataque
 
-### 5.5 Desvio e contra-ataque
+Quando um golpe é lançado, o jogador atacado tem uma janela de tempo para reagir com um clique ou com a tecla Espaço. Vale só a primeira tentativa.
 
-Ao ser alvo de um ataque, o jogador defensor recebe uma janela de tempo para clicar e tentar uma resposta. Um acerto resulta em desvio, que anula o dano, ou contra-ataque, que devolve o ataque recebido.
+- **Barra**: Um marcador atravessa a barra em 0,9 s. O ponto de impacto é sorteado a cada golpe e, em volta dele, ficam a zona azul de desvio (±0,078 s) e a zona dourada de contra-ataque (±0,030 s).
+- **Desvio**: Anula o dano. No Tanque, o desvio aparece como bloqueio.
+- **Contra-ataque**: Anula o dano e devolve um Básico de quem reagiu, com dano normal, que pode derrotar quem golpeou e não pode ser respondido.
+- **Velocidade**: As zonas crescem ou diminuem com a diferença de Velocidade entre quem reage e quem golpeia (0,5% por ponto, de 0,85× a 1,2×).
+- **Guarda do Tanque**: Depois disso, as zonas do Tanque ficam 1,3× maiores.
 
-Como funciona na versão implementada:
+### 5.7 Efeitos negativos e reforços
 
-- Uma barra aparece com um marcador que a atravessa em 0,9 s. Em volta do ponto de impacto, sorteado a cada golpe, ficam a zona azul (desvio, ±0,078 s) e a dourada (contra-ataque, ±0,030 s). Vale só o primeiro clique ou Espaço.
-- A janela cresce ou diminui com a diferença de Velocidade entre defensor e atacante, de 0,85× a 1,2×. O Tanque tem guarda mais larga (×1,3), e o desvio dele aparece como bloqueio.
-- O contra-ataque anula o golpe e devolve com o golpe básico do defensor, com dano normal. Ele pode derrubar o atacante.
-- O especial chega mais rápido (0,54 s), com zona de desvio menor (×0,6) e sem contra-ataque.
-- A regra decide o resultado antes de mostrar o impacto, para a animação não mostrar um acerto que depois vira desvio.
+**Efeitos negativos** (Chamas, Afogamento e Veneno):
 
-### 5.6 Efeitos de status
+- **Quando aplicam**: Sempre que o Especial acerta e, com 50% de chance, quando a Técnica do Mago acerta. Só aplicam se o alvo sobreviver ao golpe.
+- **Dano**: 20% do Ataque de quem aplicou, no fim de cada rodada, por três rodadas. Ignora Defesa, vantagens, poções e ambiente.
+- **Banco**: Continuam valendo no personagem que sai da arena e podem derrotá-lo.
+- **Repetição**: Aplicar o mesmo efeito de novo renova a duração e não acumula. Um personagem pode ter os três efeitos ao mesmo tempo.
+- **Remoção**: O Remédio remove todos. O personagem derrotado perde os efeitos.
 
-Ataques especiais podem aplicar efeitos positivos ou negativos a outros personagens. Os efeitos duram três turnos e acompanham o personagem mesmo quando ele sai da arena.
+**Reforços** (Técnica do Guerreiro e do Tanque):
 
-- **Negativos:** Chamas, Afogamento e Veneno causam dano contínuo ao fim de cada turno e podem ser removidos com Remédio.
-- **Positivos:** regeneração restaura HP a cada turno; outros efeitos podem aumentar atributos temporariamente.
+- Valem na rodada do uso e nas duas seguintes, mesmo que o adversário desvie do golpe.
+- Ficam no personagem quando ele vai para o banco. Repetir renova a duração sem acumular.
 
-Valores implementados: cada efeito negativo tira, ao fim de cada rodada, 20% do Ataque de quem o aplicou, por 3 rodadas, sem considerar Defesa nem vantagens. O efeito vale também no banco e pode derrubar. Aplicar o mesmo efeito de novo renova a duração, sem acumular. Se os dois lados perdem o último personagem pelos efeitos no mesmo fim de rodada, a partida termina empatada. A regeneração ainda não foi implementada.
+### 5.8 Ambientes da arena
 
-### 5.7 Arena e mudança de ambiente
+A arena tem quatro ambientes. Um deles é sorteado no início da batalha, e a cada três rodadas (no começo das rodadas 4, 7, 10 e assim por diante) o ambiente muda para outro, também sorteado. A tela mostra o ambiente atual e quantas rodadas faltam para a mudança, para os jogadores planejarem as trocas.
 
-A câmera observa uma arena 2D fixa. A cada três rodadas, um sorteio muda o ambiente; o efeito é aplicado apenas na rodada sorteada. O modificador documentado é de ±10% no dano.
-
-Na versão implementada (seguindo o MVP), o ambiente é sorteado no início e o efeito vale enquanto ele estiver ativo. Ele muda nas rodadas 4, 7, 10 e assim por diante, sempre para um ambiente diferente. A tela mostra quantas rodadas faltam, para os jogadores planejarem trocas. O modificador vale no dano de quem ataca. Na Lua, Velocidade abaixo de 50 recebe +10% e Velocidade a partir de 70 recebe −10%.
-
-| Ambiente | Favorece | Prejudica |
+| Ambiente | +10% de dano | −10% de dano |
 | --- | --- | --- |
 | Mar | Personagens de Água | Personagens de Fogo |
 | Vulcão | Personagens de Fogo | Personagens de Planta |
 | Floresta | Personagens de Planta | Personagens de Água |
-| Lua | Personagens de baixa Velocidade | Personagens de alta Velocidade |
+| Lua | Velocidade abaixo de 50 | Velocidade 70 ou mais |
 
-## 6. Loja, itens e progressão
+O modificador vale para o dano dos golpes e contra-ataques de quem golpeia, e não para os efeitos negativos.
 
-### 6.1 Moedas e recompensas
+### 5.9 Fim da batalha
 
-| Resultado | Recompensa |
-| --- | ---: |
-| Derrota | 50 moedas |
-| Vitória em batalha | 100 moedas |
-| Vitória no torneio | 500 moedas |
+- **Vitória**: Quando os três personagens de um jogador são derrotados, o outro vence.
+- **Empate**: Quando os dois jogadores perdem o último personagem para os efeitos negativos no mesmo fim de rodada.
+- **Abandono**: O botão Menu, com confirmação, encerra a batalha sem recompensa.
 
-As moedas podem ser gastas em itens e melhorias permanentes de atributos. A campanha libera a próxima etapa após a vitória na etapa atual.
+## 6. Progressão e economia
+
+### 6.1 Perfil e moedas
+
+O progresso é um perfil único por navegador, compartilhado pelos dois jogadores do PvP: moedas, estoque de itens e evoluções valem para os dois lados. O perfil começa com 300 moedas e é salvo automaticamente.
+
+No PvP, toda batalha que chega ao fim (vitória ou empate) rende 100 moedas ao perfil. A recompensa do modo História está na seção 3.2.
 
 ### 6.2 Itens
 
-Os itens são consumíveis e ocupam a ação do turno:
+| Item | Efeito | Preço |
+| --- | --- | ---: |
+| Kit Médico | Cura 50% da Vida máxima do personagem ativo; não pode ser usado com a Vida cheia | 40 |
+| Poção de Ataque | +30% de dano causado pelo personagem ativo | 30 |
+| Poção de Defesa | −30% de dano recebido pelo personagem ativo | 30 |
+| Remédio | Remove Chamas, Afogamento e Veneno do personagem ativo; só pode ser usado se ele tiver algum | 30 |
 
-| Item | Efeito documentado |
+- **Estoque**: Até 5 unidades de cada item no perfil.
+- **Itens da batalha**: Na Seleção, cada jogador separa até 3 itens do estoque. O que um jogador separou não fica disponível para o outro.
+- **Consumo**: O item só sai do estoque quando é usado. Usar um item gasta o turno.
+- **Poções**: Valem na rodada do uso e nas três seguintes, ficam no personagem quando ele vai para o banco e, se repetidas, renovam a duração sem acumular.
+
+### 6.3 Evolução de atributos
+
+Na Loja, cada atributo de cada personagem evolui até o nível 5. Cada nível soma 3% do valor-base (no máximo +15%) e sempre pelo menos 1 ponto. As evoluções são permanentes.
+
+| Nível | 1 | 2 | 3 | 4 | 5 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Preço (moedas) | 50 | 100 | 150 | 200 | 250 |
+| Bônus sobre o valor-base | +3% | +6% | +9% | +12% | +15% |
+
+A Defesa tem teto de 100 (corte de 50% no dano), e a Loja não vende o nível que não mudaria o valor. Evoluir a Velocidade pode mudar a faixa do personagem no ambiente Lua: o Cogumelo (48) deixa de ser lento a partir do nível 2.
+
+## 7. Interface, controles e apresentação
+
+### 7.1 Controles
+
+| Entrada | Uso |
 | --- | --- |
-| Kit Médico | Recupera HP; quantidade a definir |
-| Remédio | Remove Chamas, Afogamento e Veneno do personagem ativo; só pode ser usado se ele tiver algum |
-| Poção de Ataque | Aumenta Ataque; valor e duração a definir |
-| Poção de Defesa | Aumenta Defesa em 10%; duração a definir |
+| Mouse (clique) | Navegar nos menus, escolher personagens e itens, golpear, trocar, comprar na Loja |
+| Clique ou Espaço | Reagir na janela de desvio e contra-ataque |
 
-### 6.3 Melhorias de atributos
+### 7.2 Telas
 
-Na loja, o jogador pode evoluir individualmente HP, Ataque, Defesa ou Velocidade de cada personagem. Cada compra aumenta o atributo em 3% do valor-base; o limite é de cinco melhorias por atributo, ou +15%. As melhorias são permanentes.
+- **Menu**: Arte de capa em tela cheia, saldo de moedas e os botões PvP, História e Loja. O botão História fica desabilitado, com o aviso "Em breve" enquanto está em desenvolvimento.
+- **Seleção**: Grade 3 × 3 com os nove personagens (linhas por classe, colunas por elemento). Cada card mostra a animação do personagem parado, nome, ícones de classe e elemento e barras de Vida, Ataque, Defesa e Velocidade, proporcionais ao maior valor do elenco. O Jogador 1 escolhe três personagens diferentes e confirma; depois o Jogador 2, que pode repetir personagens do adversário. A ordem de escolha define a ordem de entrada, e o primeiro escolhido aparece no espaço central da equipe. Depois de cada equipe vem a escolha dos itens da batalha. Um lembrete fixo mostra os ciclos de vantagem.
+- **Batalha**: Os dois personagens ativos de perfil na arena, com o ambiente ao fundo. No topo, um painel por jogador com nome, ícones, Vida, stamina, efeitos negativos, poções e reforços ativos; o painel de quem joga fica dourado e uma seta marca o personagem da vez. Também mostra a rodada, o ambiente e as rodadas até a mudança. Embaixo, o menu de ações (Golpes, Itens, Trocar), com o tipo de cada golpe e a Vida dos personagens do banco. Dano e efetividade aparecem flutuando sobre o alvo, e um registro guarda o histórico da luta.
+- **Resultado**: Painel sobre a arena com o vencedor (ou empate), as moedas recebidas e os botões Revanche, Trocar Personagens e Menu.
+- **Loja**: Saldo no topo e duas abas. Itens: preço, estoque e botão de compra de cada item. Evoluções: grade dos nove personagens e, para o escolhido, nível, valor atual e preço do próximo nível de cada atributo.
 
-Os preços dos itens e das melhorias não estão definidos.
+### 7.3 Direção de arte
 
-## 7. Direção de arte, áudio e apresentação
+- **Estilo**: Pixel art em 2D, com câmera lateral fixa observando os dois personagens ativos.
+- **Personagens**: Cada um tem animações de parado, golpe, dano, derrota e Especial.
+- **Ambientes**: Um fundo para cada ambiente (Mar, Vulcão, Floresta e Lua), trocado quando o sorteio muda o ambiente.
+- **Interface**: Placas de pedra com moldura de bronze e gemas nos cantos, com estados normal, destacado (ouro), pressionado e desabilitado (ferro). Os textos usam a fonte Pixelify Sans com sombra dura. Cores fixas identificam o Jogador 1 (laranja) e o Jogador 2 (azul).
 
-- **Arte:** estilo cartoon 2D estilizado para os nove lutadores e as arenas.
-- **Câmera:** lateral e fixa; aproxima o foco do personagem durante o ataque especial.
-- **Ambientes visuais:** Mar, Vulcão, Floresta e Lua.
-- **Música:** animada, leve e energética.
-- **Efeitos sonoros:** vozes e rugidos próprios para dar personalidade aos lutadores.
-- **Tom emocional:** competição eletrizante, vínculo com a equipe e sensação de risco criada pelo sorteio da arena. Horror e sobrevivência não fazem parte da proposta.
+### 7.4 Áudio e tom
 
-## 8. Escopo e conteúdo
+- **Música**: Animada, leve e energética.
+- **Efeitos sonoros**: Vozes e rugidos próprios de cada personagem, para dar personalidade à equipe.
+- **Tom**: Competição eletrizante e vínculo com a equipe, com a tensão do sorteio do ambiente podendo virar a batalha. Não há horror nem sobrevivência.
 
-- Não há exploração de mapa, fases bônus ou hazards; o dano vem das batalhas e dos efeitos de status.
-- Não há editor de personagens, arenas ou regras.
-- O personagem que representa o jogador não é controlado durante o combate.
-- Os nove lutadores jogáveis estão disponíveis desde o início; não são desbloqueados ao vencer adversários.
+## 8. Tecnologia e plataforma
 
-## 9. Multiplayer e plataforma
-
-O PvP é local, para dois jogadores no mesmo aparelho. Não há divisão de tela: os jogadores revezam o dispositivo e compartilham a visualização da batalha. O jogo é pensado para navegador de PC, teclado e mouse, com conexão à internet.
-
-## 10. Modelo de negócio
-
-O jogo é gratuito no navegador, sem anúncios e sem cobrança para acessar a campanha, o multiplayer ou os nove personagens. Pacotes de moedas podem ser comprados para adquirir itens e melhorias mais rapidamente. Como melhorias de atributos e itens também afetam o combate, essa compra pode conceder vantagem indireta no PvP.
+- **Motor**: Unity 6 (6000.3.28f1), com pipeline 2D (URP) e câmera Pixel Perfect em resolução de referência 640 × 360.
+- **Publicação**: Build WebGL em 1280 × 720, hospedado no GitHub Pages: https://enriquecnogueira.github.io/DevGames/
+- **Requisitos**: Navegador de PC com internet para carregar o jogo, teclado e mouse.
+- **Salvamento**: O perfil fica guardado no armazenamento local do navegador e sobrevive ao recarregar a página.
+- **Qualidade**: As regras de batalha, seleção, itens e progressão ficam separadas da interface e são cobertas por testes automatizados.
