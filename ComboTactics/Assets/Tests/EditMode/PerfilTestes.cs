@@ -57,9 +57,9 @@ public class PerfilTestes
     }
 
     [Test]
-    public void RemedioNaoEstaAVenda()
+    public void RemedioEstaAVenda()
     {
-        Assert.IsFalse(new Perfil().Comprar(TipoItem.Remedio));
+        Assert.IsTrue(new Perfil().Comprar(TipoItem.Remedio));
     }
 
     [Test]

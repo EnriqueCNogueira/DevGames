@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 // Um personagem durante a batalha. Os dados fixos (nome, golpes, sprites) ficam no
 // DadosPersonagem; os atributos ja vem com as evolucoes do perfil aplicadas.
 public class Lutador
@@ -10,6 +12,23 @@ public class Lutador
     // O bonus fica no personagem, mesmo no banco, e as rodadas contam do mesmo jeito.
     public int PocaoAtaqueAte { get; private set; }
     public int PocaoDefesaAte { get; private set; }
+
+    // reforco da tecnica (Guerreiro: ataque, Tanque: defesa), contado em rodadas como as pocoes
+    public int ReforcoAtaqueAte { get; private set; }
+    public int ReforcoDefesaAte { get; private set; }
+
+    // Chamas, Afogamento e Veneno ativos (no maximo um de cada)
+    readonly List<EfeitoAtivo> efeitos = new List<EfeitoAtivo>();
+
+    public IReadOnlyList<EfeitoAtivo> EfeitosAtivos
+    {
+        get { return efeitos; }
+    }
+
+    public bool TemEfeitoNegativo
+    {
+        get { return efeitos.Count > 0; }
+    }
 
     public int VidaMaxima
     {
@@ -40,8 +59,11 @@ public class Lutador
     public void ReceberDano(int dano)
     {
         VidaAtual -= dano;
-        if (VidaAtual < 0)
+        if (VidaAtual <= 0)
+        {
             VidaAtual = 0;
+            efeitos.Clear(); // quem cai perde os efeitos
+        }
     }
 
     // devolve quanto curou de verdade (nao passa da vida maxima nem revive)
@@ -83,5 +105,91 @@ public class Lutador
         if (ate < rodada)
             return 0;
         return System.Math.Min(Itens.RODADAS_POCAO, ate - rodada + 1);
+    }
+
+    // reforco da tecnica: tambem renova sem acumular
+    public void TomarReforco(bool ataque, int ateRodada)
+    {
+        if (ataque)
+            ReforcoAtaqueAte = ateRodada;
+        else
+            ReforcoDefesaAte = ateRodada;
+    }
+
+    public bool TemReforcoAtaque(int rodada)
+    {
+        return rodada <= ReforcoAtaqueAte;
+    }
+
+    public bool TemReforcoDefesa(int rodada)
+    {
+        return rodada <= ReforcoDefesaAte;
+    }
+
+    public int RodadasDeReforco(bool ataque, int rodada)
+    {
+        int ate = ataque ? ReforcoAtaqueAte : ReforcoDefesaAte;
+        if (ate < rodada)
+            return 0;
+        return System.Math.Min(Efeitos.RODADAS, ate - rodada + 1);
+    }
+
+    // aplicar o mesmo efeito de novo renova a duracao e fica com o dano novo
+    public void AplicarEfeito(TipoEfeito tipo, int danoPorRodada)
+    {
+        if (!EstaVivo)
+            return;
+        RemoverEfeito(tipo);
+        efeitos.Add(new EfeitoAtivo { Tipo = tipo, DanoPorRodada = danoPorRodada, RodadasRestantes = Efeitos.RODADAS });
+    }
+
+    public bool TemEfeito(TipoEfeito tipo)
+    {
+        foreach (EfeitoAtivo e in efeitos)
+        {
+            if (e.Tipo == tipo)
+                return true;
+        }
+        return false;
+    }
+
+    // Remedio: tira todos e devolve quantos tirou
+    public int RemoverEfeitos()
+    {
+        int quantos = efeitos.Count;
+        efeitos.Clear();
+        return quantos;
+    }
+
+    void RemoverEfeito(TipoEfeito tipo)
+    {
+        for (int i = efeitos.Count - 1; i >= 0; i--)
+        {
+            if (efeitos[i].Tipo == tipo)
+                efeitos.RemoveAt(i);
+        }
+    }
+
+    // Fim de rodada: cada efeito tira vida e conta uma rodada. Devolve o dano de cada um, na ordem.
+    public List<EfeitoAtivo> PassarRodadaDosEfeitos()
+    {
+        List<EfeitoAtivo> aplicados = new List<EfeitoAtivo>();
+        List<EfeitoAtivo> antes = new List<EfeitoAtivo>(efeitos);
+        efeitos.Clear();
+
+        foreach (EfeitoAtivo e in antes)
+        {
+            if (!EstaVivo)
+                break;
+            int dano = System.Math.Min(e.DanoPorRodada, VidaAtual);
+            VidaAtual -= dano;
+            aplicados.Add(new EfeitoAtivo { Tipo = e.Tipo, DanoPorRodada = dano, RodadasRestantes = e.RodadasRestantes - 1 });
+            if (e.RodadasRestantes > 1)
+                efeitos.Add(new EfeitoAtivo { Tipo = e.Tipo, DanoPorRodada = e.DanoPorRodada, RodadasRestantes = e.RodadasRestantes - 1 });
+        }
+
+        if (!EstaVivo)
+            efeitos.Clear();
+        return aplicados;
     }
 }

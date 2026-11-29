@@ -51,19 +51,26 @@ public static class CalculadoraDano
         return Calcular(atacante, atacante.ataque, alvo, alvo.defesa, golpe, 1f);
     }
 
-    // na batalha: atributos com as evolucoes e as pocoes ativas de cada lado
-    public static int Calcular(Lutador atacante, Lutador alvo, TipoGolpe golpe, int rodada)
+    // na batalha: atributos com as evolucoes, pocoes e reforcos ativos de cada lado
+    // e, se houver, a arena da rodada (null = sem arena)
+    public static int Calcular(Lutador atacante, Lutador alvo, TipoGolpe golpe, int rodada, Arena? arena = null)
     {
-        float pocoes = 1f;
+        float multiplicador = 1f;
         if (atacante.TemPocaoAtaque(rodada))
-            pocoes *= 1f + Itens.BONUS_POCAO;
+            multiplicador *= 1f + Itens.BONUS_POCAO;
         if (alvo.TemPocaoDefesa(rodada))
-            pocoes *= 1f - Itens.BONUS_POCAO;
+            multiplicador *= 1f - Itens.BONUS_POCAO;
+        if (atacante.TemReforcoAtaque(rodada))
+            multiplicador *= 1f + Efeitos.BONUS_REFORCO;
+        if (alvo.TemReforcoDefesa(rodada))
+            multiplicador *= 1f - Efeitos.BONUS_REFORCO;
+        if (arena.HasValue)
+            multiplicador *= Arenas.Multiplicador(arena.Value, atacante);
 
-        return Calcular(atacante.Dados, atacante.Atributos.ataque, alvo.Dados, alvo.Atributos.defesa, golpe, pocoes);
+        return Calcular(atacante.Dados, atacante.Atributos.ataque, alvo.Dados, alvo.Atributos.defesa, golpe, multiplicador);
     }
 
-    // multiplicador: pocoes (1 = nenhuma). Classe e elemento vem dos dados.
+    // multiplicador: pocoes, reforcos e arena (1 = nenhum). Classe e elemento vem dos dados.
     static int Calcular(DadosPersonagem atacante, int ataque, DadosPersonagem alvo, int defesa,
         TipoGolpe golpe, float multiplicador)
     {

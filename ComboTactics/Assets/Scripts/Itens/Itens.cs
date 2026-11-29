@@ -22,10 +22,11 @@ public static class Itens
     public static readonly TipoItem[] TODOS =
         { TipoItem.KitMedico, TipoItem.PocaoAtaque, TipoItem.PocaoDefesa, TipoItem.Remedio };
 
-    // o Remedio cura efeitos negativos, que so chegam no Sprint 3
+    // todos os itens estao liberados: o Remedio tira Chamas, Afogamento e Veneno (ver Efeitos).
+    // Fica o metodo para a tela poder esconder um item no futuro sem mexer em quem o chama.
     public static bool Disponivel(TipoItem tipo)
     {
-        return tipo != TipoItem.Remedio;
+        return true;
     }
 
     public static int Preco(TipoItem tipo)
@@ -57,7 +58,7 @@ public static class Itens
             case TipoItem.KitMedico: return "Cura metade da vida do personagem na arena.";
             case TipoItem.PocaoAtaque: return "Mais 30% de dano causado por 3 rodadas.";
             case TipoItem.PocaoDefesa: return "Menos 30% de dano recebido por 3 rodadas.";
-            default: return "Remove efeitos negativos.";
+            default: return "Tira Chamas, Afogamento e Veneno do personagem na arena.";
         }
     }
 }
