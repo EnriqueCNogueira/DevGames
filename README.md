@@ -8,6 +8,7 @@ Jogo feito para a disciplina de Desenvolvimento de Games da UNIFESP.
 
 - Enrique Campos Nogueira
 - João Victor dos Santos Silva
+- Douglas Machado Ribeiro
 
 ## Como abrir o projeto
 
