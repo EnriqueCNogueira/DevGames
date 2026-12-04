@@ -103,6 +103,7 @@ public class ControladorSelecao : MonoBehaviour
     void Escolher(DadosPersonagem personagem)
     {
         selecao.Escolher(personagem);
+        TocadorAudio.Instancia.TocarEfeito(CatalogoSons.SELECAO);
         Atualizar();
     }
 

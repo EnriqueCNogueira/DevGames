@@ -16,9 +16,24 @@ public class Perfil
         public int[] niveis = new int[Atributos.QUANTIDADE];
     }
 
+    public const float VOLUME_MUSICA_INICIAL = 0.6f;
+    public const float VOLUME_EFEITOS_INICIAL = 0.8f;
+
     public int moedas = MOEDAS_INICIAIS;
     public int[] estoque = new int[Itens.QUANTIDADE];
     public List<EvolucaoPersonagem> evolucoes = new List<EvolucaoPersonagem>();
+
+    // volume de 0 a 1 (a musica comeca mais baixa para nao cobrir golpes e vozes)
+    public float volumeMusica = VOLUME_MUSICA_INICIAL;
+    public float volumeEfeitos = VOLUME_EFEITOS_INICIAL;
+
+    // ---------- volume ----------
+
+    public void MudarVolumes(float musica, float efeitos)
+    {
+        volumeMusica = Math.Max(0f, Math.Min(1f, musica));
+        volumeEfeitos = Math.Max(0f, Math.Min(1f, efeitos));
+    }
 
     // ---------- moedas ----------
 
